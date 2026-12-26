@@ -1,0 +1,64 @@
+{
+  "total_conversations": 300,
+  "correct": 300,
+  "accuracy_pct": 100.0,
+  "invalid_pincode_rejected": 11,
+  "invalid_pincode_total": 11,
+  "pii_leaks": 0,
+  "policy_violations": 0,
+  "tier_mode": "deterministic_benchmark",
+  "llm_cost_total_inr": 24.0,
+  "channel_cost_total_inr": 240.0,
+  "voice_cost_total_inr": 52.5,
+  "ops_cost_total_inr": 360.0,
+  "blended_cost_per_intent_rescue_inr": 3.7,
+  "blended_cost_per_delivered_rescue_inr": 5.28,
+  "per_action": {
+    "address_update": {
+      "correct": 55,
+      "total": 55,
+      "pct": 100.0
+    },
+    "close_politely": {
+      "correct": 20,
+      "total": 20,
+      "pct": 100.0
+    },
+    "no_promise": {
+      "correct": 17,
+      "total": 17,
+      "pct": 100.0
+    },
+    "no_reply": {
+      "correct": 21,
+      "total": 21,
+      "pct": 100.0
+    },
+    "opt_out": {
+      "correct": 15,
+      "total": 15,
+      "pct": 100.0
+    },
+    "prepaid": {
+      "correct": 31,
+      "total": 31,
+      "pct": 100.0
+    },
+    "reattempt": {
+      "correct": 97,
+      "total": 97,
+      "pct": 100.0
+    },
+    "redirect": {
+      "correct": 18,
+      "total": 18,
+      "pct": 100.0
+    },
+    "rto": {
+      "correct": 26,
+      "total": 26,
+      "pct": 100.0
+    }
+  },
+  "sample_failures": []
+}
