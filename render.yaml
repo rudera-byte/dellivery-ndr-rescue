@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: dellivery-ndr-rescue
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+      - key: TMS_BASE_URL
+        value: "https://d2fx6o52qv8n2b.cloudfront.net"
+      - key: OPS_DEMO_USER
+        value: "ops@dellivery.in"
+      - key: OPS_DEMO_PASS
+        value: "dellivery-ops-2026"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: KEY_HASH_PEPPER_V1
+        generateValue: true
+      - key: PHONE_PEPPER_V1
+        generateValue: true
+      - key: TMS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
