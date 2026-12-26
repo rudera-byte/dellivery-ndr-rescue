@@ -75,8 +75,8 @@ _STOP_NEGATION_RE = re.compile(r"\b(?:don'?t|dont|do\s+not|never)\b", re.IGNOREC
 
 # Exact anchored full-utterance confirmation & rejection whitelists
 _CONFIRM_RE = re.compile(
-    r"^\s*(?:yes[,.\s]+correct|yes[,.\s]+please|yes[,.\s]+confirm|yes|correct|confirmed|ok\s+confirm|"
-    r"haan[,.\s]+sahi\s+hai|haan[,.\s]+confirm|haan\s+ji|haan\s+theek\s+hai|haan|"
+    r"^\s*(?:yes[,.\s]+correct|yes[,.\s]+please|yes[,.\s]+confirm(?:ed)?|yes|correct|confirmed|ok[,.\s]+confirm(?:ed)?|"
+    r"haan[,.\s]+sahi\s+hai|haan[,.\s]+confirm(?:ed)?|haan\s+ji|haan\s+theek\s+hai|haan|"
     r"हाँ[,.\s]+सही\s+है|जी\s+हाँ|हाँ|ஆம்[,.\s]+சரி|ஆம்)[.!\s]*$",
     re.IGNORECASE,
 )
@@ -1015,14 +1015,17 @@ async def process_customer_message(
                     fw_blocked = True
             else:
                 fw_blocked = False
+            keep_pending = conv.state == "AWAITING_CONFIRMATION" and bool(conv.pending_intent)
             return await _commit_and_return(
                 reply_text=reply,
                 safe_reply_text=reply,
-                new_state="COLLECTING",
+                new_state="AWAITING_CONFIRMATION" if keep_pending else "COLLECTING",
                 new_lang=lang,
                 tier="tier1",
                 cost_inr=cls.cost_inr,
                 outcome="redirect",
+                new_intent=conv.pending_intent if keep_pending else None,
+                new_slots=pending_slots if keep_pending else None,
                 llm_audit=outbound_audit,
                 fw_blocked=fw_blocked,
             )

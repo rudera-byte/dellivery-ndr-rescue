@@ -2,7 +2,7 @@
 
 AI-powered multilingual WhatsApp NDR rescue agent, multi-tenant rate-limited TMS gateway, AES-256-GCM PII Vault, and Operations Console built for **India AI Open — Round 2 (Forward Deployed Engineer, Build)**.
 
-- **Live URL:** *(updated after deployment)*
+- **Live URL:** https://dellivery-ndr-rescue.k41gffzfh9nnt.ap-southeast-2.cs.amazonlightsail.com
 - **Ops Console Demo Credentials:** `ops@dellivery.in` / `dellivery-ops-2026`
 - **Docs:** [Discovery Note (`docs/discovery.md`)](docs/discovery.md) · [Architecture (`ARCHITECTURE.md`)](ARCHITECTURE.md) · [Benchmark Report (`eval/REPORT.md`)](eval/REPORT.md) · [Critique-Hardened Plan (`docs/submission-plan-neon-medium.md`)](docs/submission-plan-neon-medium.md)
 

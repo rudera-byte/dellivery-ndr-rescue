@@ -94,7 +94,17 @@ app.include_router(chat_router)
 app.include_router(webhook_router)
 
 # Serve built React SPA if present
-_FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
+_FRONTEND_DIST = next(
+    (
+        p
+        for p in (
+            Path(__file__).resolve().parents[2] / "frontend" / "dist",
+            Path(__file__).resolve().parents[3] / "frontend" / "dist",
+        )
+        if p.exists()
+    ),
+    Path(__file__).resolve().parents[2] / "frontend" / "dist",
+)
 if _FRONTEND_DIST.exists():
     if (_FRONTEND_DIST / "assets").exists():
         app.mount("/assets", StaticFiles(directory=_FRONTEND_DIST / "assets"), name="assets")
